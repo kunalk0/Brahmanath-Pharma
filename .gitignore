@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.next-dev.log
+.next-dev.err.log
+.next-start.log
+.next-start.err.log
+data/store.db*
+.env
+.env.local
+npm-debug.log*

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brahmanath Pharma | Ayurvedic E-Commerce</title>
+    <meta
+      name="description"
+      content="Brahmanath Pharma full-stack Ayurvedic storefront with product catalog, manufacturing services, and enquiry-based checkout."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="topbar__inner">
+          <p id="brandMeta"></p>
+          <button id="cartToggle" class="cart-button" type="button">Cart <span id="cartCount">0</span></button>
+        </div>
+      </header>
+
+      <main id="app">
+        <section class="hero" id="home">
+          <div class="hero__backdrop" id="heroBackdrop"></div>
+          <nav class="nav">
+            <a class="nav__brand" href="#home">
+              <img id="brandLogo" alt="Brahmanath Pharma logo" />
+              <span>
+                <strong>Brahmanath Pharma</strong>
+                <small>Ayurvedic E-Commerce Platform</small>
+              </span>
+            </a>
+            <div class="nav__links">
+              <a href="#about">About</a>
+              <a href="#catalog">Catalog</a>
+              <a href="#services">Services</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </nav>
+
+          <div class="hero__content">
+            <div class="hero__copy">
+              <p class="eyebrow" id="heroEyebrow"></p>
+              <h1 id="heroTitle"></h1>
+              <p class="hero__text" id="heroText"></p>
+              <div class="hero__actions">
+                <a class="button button--primary" href="#catalog">Shop the Catalog</a>
+                <a class="button button--ghost" href="#services">Manufacturing Services</a>
+              </div>
+            </div>
+            <aside class="hero__panel">
+              <p class="eyebrow">Brand Carry-Forward</p>
+              <h2>Same Ayurvedic trust, now with a usable buying flow.</h2>
+              <ul id="metricList" class="metric-list"></ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section section--floating" id="about">
+          <div class="section__intro">
+            <p class="eyebrow">About Organization</p>
+            <h2>Imported from the existing Brahmanath Pharma website and shaped for growth.</h2>
+          </div>
+          <div class="about-grid">
+            <article class="story-card">
+              <h3 id="aboutTitle"></h3>
+              <p id="aboutIntro"></p>
+              <p id="aboutBody"></p>
+            </article>
+            <div class="feature-stack" id="featureStack"></div>
+          </div>
+        </section>
+
+        <section class="section" id="catalog">
+          <div class="section__intro section__intro--row">
+            <div>
+              <p class="eyebrow">Our Products</p>
+              <h2>Browse all current product lines from the live site in one responsive storefront.</h2>
+            </div>
+            <div class="catalog-tools">
+              <input id="searchInput" type="search" placeholder="Search products" aria-label="Search products" />
+              <div id="categoryFilters" class="filter-row"></div>
+            </div>
+          </div>
+          <div id="featuredRail" class="featured-rail"></div>
+          <div id="productGrid" class="product-grid"></div>
+        </section>
+
+        <section class="section section--contrast" id="services">
+          <div class="section__intro">
+            <p class="eyebrow">Manufacturing Services</p>
+            <h2>Third-party manufacturing and partner-ready service presentation from the original site.</h2>
+          </div>
+          <div id="servicesGrid" class="service-grid"></div>
+          <div id="businessModels" class="business-grid"></div>
+        </section>
+
+        <section class="section" id="clients">
+          <div class="section__intro">
+            <p class="eyebrow">Client Highlights</p>
+            <h2>Trusted by Ayurvedic brands, clinics, and healthcare businesses.</h2>
+          </div>
+          <div id="clientGrid" class="client-grid"></div>
+        </section>
+
+        <section class="section section--floating" id="faq">
+          <div class="section__intro">
+            <p class="eyebrow">FAQ</p>
+            <h2>The commerce layer is ready now, and flexible enough for the next phase later.</h2>
+          </div>
+          <div id="faqList" class="faq-list"></div>
+        </section>
+
+        <section class="section section--contact" id="contact">
+          <div class="contact-card">
+            <div>
+              <p class="eyebrow">Contact Us</p>
+              <h2>Office, manufacturing, retail, dealership, and enquiry details in one place.</h2>
+              <div id="contactDetails" class="contact-details"></div>
+            </div>
+            <form id="checkoutForm" class="checkout-form">
+              <h3>Submit order enquiry</h3>
+              <p>Your cart is submitted to the backend and saved locally for follow-up.</p>
+              <input name="name" placeholder="Full name" required />
+              <input name="phone" placeholder="Phone / WhatsApp" required />
+              <input name="email" type="email" placeholder="Email address" required />
+              <input name="city" placeholder="City / State" required />
+              <select name="intent" required>
+                <option value="">Select intent</option>
+                <option value="Retail order">Retail order</option>
+                <option value="Manufacturing enquiry">Manufacturing enquiry</option>
+                <option value="Dealership enquiry">Dealership enquiry</option>
+              </select>
+              <textarea name="notes" rows="4" placeholder="Order notes, pack size, MOQ, or manufacturing requirements"></textarea>
+              <button class="button button--primary" type="submit">Submit Enquiry</button>
+              <p id="formMessage" class="form-message"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+        <div class="cart-drawer__header">
+          <h2>Your Cart</h2>
+          <button id="closeCart" type="button">Close</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-summary">
+          <p><span>Items</span><strong id="cartItemSummary">0</strong></p>
+          <p><span>Estimated total</span><strong id="cartTotal">₹0</strong></p>
+          <a class="button button--primary" href="#contact">Proceed to enquiry</a>
+        </div>
+      </aside>
+    </div>
+
+    <template id="productCardTemplate">
+      <article class="product-card">
+        <div class="product-card__media">
+          <img alt="" loading="lazy" />
+        </div>
+        <div class="product-card__body">
+          <p class="product-card__category"></p>
+          <h3></h3>
+          <p class="product-card__copy"></p>
+          <div class="product-card__meta">
+            <span class="price"></span>
+            <span class="pack"></span>
+          </div>
+          <button class="button button--secondary" type="button">Add to cart</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
